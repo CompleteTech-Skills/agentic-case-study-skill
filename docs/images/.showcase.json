@@ -1,0 +1,147 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "evidence": {
+  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+  "inputs": {
+   "description": "Create branded CompleteTech LLC case studies, testimonials, and proof assets from client-approved outcomes.",
+   "icon_sha256": "c44023a21a048990ce16beea4ccd0515da6186e70bce12171fd37ad3e0a3701e",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": null,
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-case-study-skill",
+   "topics": [
+    "agentic-development",
+    "agentic-workflows",
+    "case-study",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "pdf-generator",
+    "testimonials"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "34844888da5475990f62088c37f62e5c44f056590a92e4aaf4e5a720a01e1f66"
+   },
+   "assets/examples/example.webp": {
+    "sha256": "5a898f7886505972c02ee2e78cca4c669dcb120e8e29fdee49901a6872ccf18b"
+   },
+   "docs/images/banner.png": {
+    "sha256": "0daf70dd3957ae39de87226f80f2e8e81dc1ffbe022d7dc4a73d61e1b6654416"
+   },
+   "docs/images/card.svg": {
+    "sha256": "a8c2b9093dd3d6131856cd54e00a7f5907edd69f470c49ee723c259eea957baf"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "9e8da161b07842cdeaa4b1d6bc71a78d83ce1900db24545811456c5c9eebeb2d",
+ "inputs": {
+  "description": "Create branded CompleteTech LLC case studies, testimonials, and proof assets from client-approved outcomes.",
+  "icon_sha256": "c44023a21a048990ce16beea4ccd0515da6186e70bce12171fd37ad3e0a3701e",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": null,
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-case-study-skill",
+  "topics": [
+   "agentic-development",
+   "agentic-workflows",
+   "case-study",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "pdf-generator",
+   "testimonials"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 56735,
+   "chips": [
+    {
+     "box": [
+      520,
+      238.7,
+      96.1,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Python"
+    },
+    {
+     "box": [
+      628.1,
+      238.7,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    },
+    {
+     "box": [
+      720.2,
+      238.7,
+      147.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "CI workflows"
+    }
+   ],
+   "fingerprint": "9e8da161b07842cdeaa4b1d6bc71a78d83ce1900db24545811456c5c9eebeb2d",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1248476214,
+   "scale": 1,
+   "sha256": "0daf70dd3957ae39de87226f80f2e8e81dc1ffbe022d7dc4a73d61e1b6654416"
+  },
+  "card.svg": {
+   "bytes": 21598,
+   "fingerprint": "9e8da161b07842cdeaa4b1d6bc71a78d83ce1900db24545811456c5c9eebeb2d",
+   "repository_id": 1248476214,
+   "sha256": "a8c2b9093dd3d6131856cd54e00a7f5907edd69f470c49ee723c259eea957baf"
+  }
+ },
+ "provenance": {
+  "fingerprint": "9e8da161b07842cdeaa4b1d6bc71a78d83ce1900db24545811456c5c9eebeb2d",
+  "first_run_at": "2026-12-01T07:47:32Z",
+  "last_changed_at": "2026-12-01T07:47:32Z",
+  "last_run_at": "2026-12-01T07:47:32Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.webp",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-case-study-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
