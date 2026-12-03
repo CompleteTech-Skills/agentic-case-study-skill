@@ -99,7 +99,7 @@ Rendered assets are drafts. Replace placeholders with verified, client-approved 
 
 ## Example
 
-![Customer Support Email Triage Agent preview](assets/examples/example.webp)
+![Customer Support Email Triage Agent preview](assets/examples/example.png)
 
 Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx).
 
