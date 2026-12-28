@@ -1,0 +1,151 @@
+{
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Create branded CompleteTech LLC case studies, testimonials, and proof assets from client-approved outcomes.",
+   "icon_sha256": "4e616971add07ba5de14dc5ee08901f1a9ab0b6ed1655c410c25ced824d19d5b",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": "5683f25a23ee9a2e8568aee73add43062e0f856b6f3a7a50feeaf1af7701f6d4",
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-case-study-skill",
+   "topics": [
+    "agent-skills",
+    "agentic-ai",
+    "agentic-development",
+    "agentic-workflows",
+    "case-study",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "pdf-generator",
+    "testimonials"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "a6e0ef439c3c6f8e01bf315f3c5f3f304755640c73843bb4efff811b6067684b"
+   },
+   "assets/examples/example.png": {
+    "sha256": "10bf9ac5e3497e79a8b07bccf4727eb47d50f175e031fdb7796a270c3dbe443c"
+   },
+   "docs/images/banner.png": {
+    "sha256": "f3bd051b6a62d67bbb986d266b58d0a85f3740425d2dce5c25256be28bb95cd3"
+   },
+   "docs/images/card.svg": {
+    "sha256": "7c24cddf42dde45cae5dde86d7c9711debd1a45e65b2eb7291fc2127ee90bf52"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "0504d4a179cf5a5fd578bf2e2fb5a8eb5634e0db948dc103649d44de41964c81",
+ "inputs": {
+  "description": "Create branded CompleteTech LLC case studies, testimonials, and proof assets from client-approved outcomes.",
+  "icon_sha256": "4e616971add07ba5de14dc5ee08901f1a9ab0b6ed1655c410c25ced824d19d5b",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": "5683f25a23ee9a2e8568aee73add43062e0f856b6f3a7a50feeaf1af7701f6d4",
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-case-study-skill",
+  "topics": [
+   "agent-skills",
+   "agentic-ai",
+   "agentic-development",
+   "agentic-workflows",
+   "case-study",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "pdf-generator",
+   "testimonials"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 188406,
+   "chips": [
+    {
+     "box": [
+      520,
+      239.4,
+      170.0,
+      38
+     ],
+     "kind": "attr",
+     "source": "topics",
+     "text": "Claude · Codex"
+    },
+    {
+     "box": [
+      702.0,
+      239.4,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      810.1,
+      239.4,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "0504d4a179cf5a5fd578bf2e2fb5a8eb5634e0db948dc103649d44de41964c81",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1248476214,
+   "scale": 2,
+   "sha256": "f3bd051b6a62d67bbb986d266b58d0a85f3740425d2dce5c25256be28bb95cd3"
+  },
+  "card.svg": {
+   "bytes": 26162,
+   "fingerprint": "0504d4a179cf5a5fd578bf2e2fb5a8eb5634e0db948dc103649d44de41964c81",
+   "repository_id": 1248476214,
+   "sha256": "7c24cddf42dde45cae5dde86d7c9711debd1a45e65b2eb7291fc2127ee90bf52"
+  }
+ },
+ "provenance": {
+  "fingerprint": "0504d4a179cf5a5fd578bf2e2fb5a8eb5634e0db948dc103649d44de41964c81",
+  "first_run_at": "2026-12-28T22:56:45Z",
+  "last_changed_at": "2026-12-28T22:56:45Z",
+  "last_run_at": "2026-12-28T22:56:45Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.png",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-case-study-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
