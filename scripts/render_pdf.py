@@ -6,7 +6,7 @@ CompleteTech LLC branding (logo, palette, cover, letterhead, watermark, footer)
 can be applied to every skill in the library.
 
 Usage:
-    python render_branded_pdf.py \
+    python scripts/render_pdf.py \
         --markdown doc.md --out out.pdf --png out.png \
         --logo /path/assets/logo.png \
         --title "Statement of Work" --eyebrow "COMPLETETECH LLC" \
