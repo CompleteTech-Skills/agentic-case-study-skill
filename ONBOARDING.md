@@ -4,7 +4,7 @@
 
 **CompleteTech LLC Skills** — Evidence-backed, approval-controlled proof assets.
 
-[Overview](README.md) · [Agent instructions](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Skill library](https://github.com/CompleteTech-LLC/agentic-services-orchestrator-skill/blob/main/references/skill-family.md)
+[Overview](README.md) · [Agent instructions](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Skill library](https://github.com/CompleteTech-Skills/agentic-services-orchestrator-skill/blob/main/references/skill-family.md)
 
 ## 1. Choose the right skill
 
@@ -12,10 +12,10 @@ This is a `catalog-renderer`. Its install/activation key is **`agentic-case-stud
 
 ## 2. Get a full checkout and prepare Python
 
-Python 3.12 is the shared CI baseline. Git is needed only for cloning. The full GitHub checkout includes the existing brand assets; text-only registry packages can omit binary logos/previews and are not the target of the checkout validator.
+Python 3.12 is the shared CI baseline. Git is needed only for cloning. The repository bundles templates, references, scripts, examples, and documentation as text. A full checkout also includes the logo and committed preview files; text-only registry packages can omit those binary assets and are not the target of the checkout validator. Renderer inputs can be bundled Markdown or values you supply with `--var`; generated files go to the selected output paths.
 
 ```bash
-git clone https://github.com/CompleteTech-LLC/agentic-case-study-skill.git agentic-case-study-skill
+git clone https://github.com/CompleteTech-Skills/agentic-case-study-skill.git agentic-case-study-skill
 cd agentic-case-study-skill
 python3 -m venv .venv
 . .venv/bin/activate
@@ -27,16 +27,16 @@ On Windows PowerShell, create the environment with `py -3 -m venv .venv`, then u
 
 ## 3. Run a safe demonstration
 
-Run from the skill root. The commands below use bundled synthetic/example inputs, not client data. They can replace an earlier demonstration at the same output path; choose a new filename when retaining prior output.
+Run from the skill root. These commands use bundled synthetic/example inputs, not client data. The PDF path is a new output destination; use another fresh filename for each run you want to retain.
 
 ```bash
 python scripts/render_proof.py --list
-python scripts/render_pdf.py --markdown assets/examples/example.md --out output/onboarding-demo.pdf --logo assets/logo.png --title "Onboarding demonstration"
+python scripts/render_pdf.py --markdown assets/examples/example.md --out output/onboarding-demo-2026-12-30.pdf --logo assets/logo.png --title "Onboarding demonstration"
 ```
 
-The catalog lists available templates; the second command renders the bundled demonstration Markdown to `output/onboarding-demo.pdf`. This is a rendering smoke test, not approval of its illustrative facts.
+The catalog lists available templates; the second command renders bundled Markdown from `assets/examples/` to the selected PDF path. This is a rendering smoke test, not approval of its illustrative facts. The logo is present in a full checkout; if a logo file is absent, `render_pdf.py` uses its built-in plain “CT” mark. Creating a PNG preview is optional and requires `pypdfium2` and `pillow`; PDF rendering does not require those preview packages.
 
-Open the generated output and inspect page breaks, tables, logo, text and any remaining placeholders. Package validation checks structure; it does not certify visual quality or factual correctness. Committed previews in `assets/examples/` are references, not destinations for your first run.
+Open the generated output and inspect page breaks, tables, logo or fallback mark, text and any remaining placeholders. Package validation checks structure; it does not certify visual quality or factual correctness. Committed previews in `assets/examples/` are references, not destinations for your first run.
 
 ## 4. Use the skill with your agent
 
@@ -54,7 +54,7 @@ The documented generation workflow is local. Installation may contact GitHub and
 
 ## Troubleshooting and verification
 
-A missing module usually means the active interpreter differs from the one used for `pip`; use `python -m pip` in the same environment and this repository's `requirements.txt`. Missing logos or references usually indicate a partial/text-only installation or the wrong working directory; use a full checkout and run from its root. Do not download replacement branding from unrelated sources.
+A missing module usually means the active interpreter differs from the one used for `pip`; use `python -m pip` in the same environment and this repository's `requirements.txt`. Missing references usually indicate a partial installation or the wrong working directory; use a full checkout and run from its root. A missing logo does not block PDF output: the renderer falls back to a plain “CT” mark. Do not download replacement branding from unrelated sources.
 
 ```bash
 python -m unittest discover -s tests -p test_package_contract.py -v

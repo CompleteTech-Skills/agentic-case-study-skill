@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "family": "completetech-skills",
-  "repository": "CompleteTech-LLC/agentic-case-study-skill",
+  "repository": "CompleteTech-Skills/agentic-case-study-skill",
   "skill_name": "agentic-case-study-skill",
   "kind": "catalog-renderer",
   "entrypoints": ["scripts/render_proof.py", "scripts/render_pdf.py"],
