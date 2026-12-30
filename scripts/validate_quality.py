@@ -37,14 +37,19 @@ DEFAULT_CLAWHUBIGNORE_PATTERNS = [
     ".venv/", "venv/", "env/", "ENV/", ".env", ".env.*", "secrets.json", "*_secret.ini", "*_local.ini", "*.tmp",
     ".DS_Store", "Thumbs.db", "desktop.ini",
 ]
+PROTECTED_SENSITIVE_PATTERNS = (".env", ".env.*", "secrets.json", "*_secret.ini", "*_local.ini")
+ALLOWED_HOMEPAGES = {
+    "https://github.com/CompleteTech-LLC/agentic-case-study-skill",
+    "https://github.com/CompleteTech-Skills/agentic-case-study-skill",
+}
 
 
-def iter_files(*suffixes: str) -> list[Path]:
+def iter_files(*suffixes: str, root: Path = ROOT) -> list[Path]:
     files: list[Path] = []
-    for path in ROOT.rglob("*"):
+    for path in root.rglob("*"):
         if not path.is_file():
             continue
-        if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
+        if any(part in SKIP_DIRS for part in path.relative_to(root).parts):
             continue
         if path.suffix in suffixes:
             files.append(path)
@@ -69,16 +74,21 @@ def compile_python() -> None:
     print("python compile ok")
 
 
-def parse_structured_files() -> None:
-    yaml_files = iter_files(".yaml", ".yml")
+def parse_structured_files(root: Path = ROOT) -> None:
+    yaml_files = iter_files(".yaml", ".yml", root=root)
     yaml_module = cast(Any, yaml)
     if yaml_files and yaml_module is None:
         raise RuntimeError("PyYAML is required to parse YAML files")
     for path in yaml_files:
         yaml_module.safe_load(path.read_text(encoding="utf-8"))
-    for path in iter_files(".json"):
+    patterns = ignore_patterns(root)
+    for path in iter_files(".json", root=root):
+        if effectively_excluded(path.relative_to(root).as_posix(), patterns):
+            continue
         json.loads(path.read_text(encoding="utf-8"))
-    for path in iter_files(".ini"):
+    for path in iter_files(".ini", root=root):
+        if effectively_excluded(path.relative_to(root).as_posix(), patterns):
+            continue
         parser = configparser.RawConfigParser()
         with path.open(encoding="utf-8") as handle:
             parser.read_file(handle)
@@ -157,8 +167,8 @@ def run_pyright() -> None:
     raise RuntimeError("pyrightconfig.json exists, but pyright is unavailable")
 
 
-def frontmatter() -> dict[str, Any]:
-    text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+def frontmatter(root: Path = ROOT) -> dict[str, Any]:
+    text = (root / "SKILL.md").read_text(encoding="utf-8")
     match = re.match(r"^---\n(.*?)\n---", text, re.DOTALL)
     if not match:
         raise RuntimeError("SKILL.md must start with YAML frontmatter")
@@ -171,10 +181,10 @@ def frontmatter() -> dict[str, Any]:
     return data
 
 
-def ignore_patterns() -> list[str]:
-    ignore_file = ROOT / ".clawhubignore"
+def ignore_patterns(root: Path = ROOT) -> list[str]:
+    ignore_file = root / ".clawhubignore"
     if not ignore_file.exists():
-        if (ROOT / ".git").exists():
+        if (root / ".git").exists():
             raise RuntimeError(".clawhubignore is required for ClawHub publishing")
         print("clawhub ignore defaults used: .clawhubignore is not present in this installed package")
         return DEFAULT_CLAWHUBIGNORE_PATTERNS.copy()
@@ -202,15 +212,53 @@ def ignored(rel: str, patterns: list[str]) -> bool:
     return False
 
 
-def publish_candidate_files(patterns: list[str]) -> list[Path]:
+def is_protected_sensitive_path(path: Path) -> bool:
+    name = path.name
+    return any(fnmatch.fnmatch(name, pattern) for pattern in PROTECTED_SENSITIVE_PATTERNS)
+
+
+def is_protected_binary_path(path: Path) -> bool:
+    return path.suffix.lower() in BINARY_SUFFIXES
+
+
+def is_protected_path(path: Path) -> bool:
+    return is_protected_sensitive_path(path) or is_protected_binary_path(path)
+
+
+def validate_protected_exclusions(root: Path, patterns: list[str]) -> None:
+    protected_paths = (
+        ".env",
+        ".env.local",
+        "secrets.json",
+        "settings_secret.ini",
+        "settings_local.ini",
+        "assets/logo.png",
+        "assets/preview.pdf",
+        "assets/font.woff2",
+    )
+    for rel in protected_paths:
+        if not effectively_excluded(rel, patterns):
+            raise RuntimeError(f"ClawHub protection missing for {rel}")
+    candidates = set(publish_candidate_files(patterns, root))
+    for rel in protected_paths:
+        path = root / rel
+        if path.is_file() and path in candidates:
+            raise RuntimeError(f"protected file would be included in ClawHub bundle: {rel}")
+
+
+def effectively_excluded(rel: str, patterns: list[str]) -> bool:
+    return is_protected_path(Path(rel)) or ignored(rel, patterns)
+
+
+def publish_candidate_files(patterns: list[str], root: Path = ROOT) -> list[Path]:
     files = []
-    for path in ROOT.rglob("*"):
+    for path in root.rglob("*"):
         if not path.is_file():
             continue
-        rel = path.relative_to(ROOT).as_posix()
+        rel = path.relative_to(root).as_posix()
         if any(part in SKIP_DIRS for part in Path(rel).parts):
             continue
-        if ignored(rel, patterns):
+        if effectively_excluded(rel, patterns):
             continue
         files.append(path)
     return sorted(files)
@@ -227,8 +275,12 @@ def package_name(spec: str) -> str:
     return re.split(r"[<>=!~]", spec, 1)[0].strip().lower()
 
 
-def validate_clawhub_bundle() -> None:
-    data = frontmatter()
+def homepage_is_allowed(homepage: Any) -> bool:
+    return isinstance(homepage, str) and homepage in ALLOWED_HOMEPAGES
+
+
+def validate_clawhub_bundle(root: Path = ROOT) -> None:
+    data = frontmatter(root)
     name = data.get("name")
     version = data.get("version")
     metadata = data.get("metadata") or {}
@@ -243,14 +295,14 @@ def validate_clawhub_bundle() -> None:
     if openclaw.get("skillKey") != name:
         raise RuntimeError("metadata.openclaw.skillKey must match name")
     homepage = openclaw.get("homepage")
-    if not homepage or not str(homepage).startswith("https://github.com/CompleteTech-LLC/"):
+    if not homepage_is_allowed(homepage):
         raise RuntimeError("metadata.openclaw.homepage must point to the CompleteTech GitHub repo")
     requires = openclaw.get("requires") or {}
     bins = requires.get("bins") or []
-    if list(ROOT.glob("*.py")) or list((ROOT / "scripts").glob("*.py")):
+    if list(root.glob("*.py")) or list((root / "scripts").glob("*.py")):
         if "python3" not in bins:
             raise RuntimeError("Python-backed skills must declare requires.bins: python3")
-    py_text = "\n".join(path.read_text(encoding="utf-8", errors="ignore") for path in iter_files(".py"))
+    py_text = "\n".join(path.read_text(encoding="utf-8", errors="ignore") for path in iter_files(".py", root=root))
     if re.search(r"(?m)^\s*(?:from|import)\s+reportlab\b", py_text):
         assert_dependency(openclaw, "reportlab")
     if re.search(r"(?m)^\s*(?:from|import)\s+jinja2\b", py_text):
@@ -258,22 +310,23 @@ def validate_clawhub_bundle() -> None:
     if re.search(r"(?m)^\s*import\s+yaml\b", py_text):
         assert_dependency(openclaw, "pyyaml")
 
-    patterns = ignore_patterns()
-    for required_pattern in ["*.png", "*.pdf", "*.docx", "*.ttf", "preview/", "output/", ".env", "*.tmp"]:
+    patterns = ignore_patterns(root)
+    for required_pattern in ["*.png", "*.pdf", "*.docx", "*.ttf", "preview/", "output/", "*.tmp"]:
         if required_pattern not in patterns:
             raise RuntimeError(f".clawhubignore missing required pattern: {required_pattern}")
-    candidate_files = publish_candidate_files(patterns)
+    validate_protected_exclusions(root, patterns)
+    candidate_files = publish_candidate_files(patterns, root)
     for path in candidate_files:
-        rel = path.relative_to(ROOT).as_posix()
+        rel = path.relative_to(root).as_posix()
         if path.suffix.lower() in BINARY_SUFFIXES:
             raise RuntimeError(f"binary file would be included in ClawHub bundle: {rel}")
         if path.name in SPECIAL_TEXT_FILES or path.suffix.lower() in TEXT_SUFFIXES:
             continue
         raise RuntimeError(f"non-text or unknown file would be included in ClawHub bundle: {rel}")
-    license_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    license_text = (root / "SKILL.md").read_text(encoding="utf-8")
     if "per-skill pricing" in license_text.lower() or "paid skill" in license_text.lower():
         raise RuntimeError("SKILL.md appears to contain unsupported ClawHub pricing language")
-    if not (ROOT / "CLAW_HUB_PUBLISHING.md").exists():
+    if not (root / "CLAW_HUB_PUBLISHING.md").exists():
         raise RuntimeError("CLAW_HUB_PUBLISHING.md is required")
     print(f"clawhub bundle ok ({len(candidate_files)} text files)")
 

@@ -18,7 +18,7 @@ The ClawHub bundle is intended to include text-based skill material only:
 
 ## Excluded From ClawHub
 
-`.clawhubignore` excludes binary and generated assets from the publish candidate, including PDFs, PNG previews, DOCX files, fonts, logos, `preview/`, `output/`, caches, virtual environments, local env files, and temporary files.
+`.clawhubignore` excludes binary and generated assets from the publish candidate, including PDFs, PNG previews, DOCX files, fonts, logos, `preview/`, `output/`, caches, virtual environments, local environment files, secret files, and temporary files. The quality validator checks these effective protections independently of the ignore file, so a missing rule or a later negated rule cannot admit a protected file. Binary files are outside the text bundle boundary even when they are useful in the GitHub checkout; this includes `assets/logo.png` and other binary brand assets.
 
 Those files remain part of the GitHub repository for brand presentation, examples, local demos, and generated artifact previews. They are not part of the ClawHub text bundle.
 
@@ -44,7 +44,9 @@ Run before publishing:
 python3 scripts/validate_quality.py
 ```
 
-The validator checks lint, Python compilation, structured-file parsing, Mermaid rendering, smoke tests, Pyright where configured, and ClawHub bundle readiness. It does not publish to ClawHub.
+The validator runs against this local checkout only. It reads local files and invokes installed local tools; it does not contact GitHub or ClawHub, inspect an authenticated account, or publish anything. It skips ignored local environment and secret files before parsing structured JSON or INI data, while continuing to parse ordinary structured files. Bundle readiness checks the text-only boundary and metadata without uploading a bundle.
+
+The quality tests use temporary synthetic trees to check accepted repository homepage values and a rejected unrelated URL. That fixture is local test data only: it does not follow links, use a live repository, or test publication.
 
 ## Publishing
 
