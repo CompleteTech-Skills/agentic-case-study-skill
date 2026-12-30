@@ -125,6 +125,13 @@ class BundleQualityTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "binary file would be included in ClawHub bundle: assets/photo.jpg"):
             quality.validate_clawhub_bundle(self.root)
 
+    def test_bundle_sensitive_scan_uses_ignore_file_candidates(self):
+        self.make_valid_bundle()
+        self.write(".clawhubignore", "!.env\n" + (self.root / ".clawhubignore").read_text())
+        self.write(".env", "synthetic local value")
+        with self.assertRaisesRegex(RuntimeError, r"sensitive file would be included in ClawHub bundle: \.env"):
+            quality.validate_clawhub_bundle(self.root)
+
     def test_homepage_accepts_current_and_legacy_repo_urls_only(self):
         for homepage in (
             "https://github.com/CompleteTech-Skills/agentic-case-study-skill",

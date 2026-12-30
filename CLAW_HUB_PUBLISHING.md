@@ -18,7 +18,7 @@ The ClawHub bundle is intended to include text-based skill material only:
 
 ## Excluded From ClawHub
 
-`.clawhubignore` excludes binary and generated assets from the publish candidate, including PDFs, PNG previews, DOCX files, fonts, logos, `preview/`, `output/`, caches, virtual environments, local environment files, secret files, and temporary files. The quality validator checks these effective protections independently of the ignore file, so a missing rule or a later negated rule cannot admit a protected file. Binary files are outside the text bundle boundary even when they are useful in the GitHub checkout; this includes `assets/logo.png` and other binary brand assets.
+`.clawhubignore` excludes binary and generated assets from the publish candidate, including PDFs, PNG previews, DOCX files, fonts, logos, `preview/`, `output/`, caches, virtual environments, local environment files, secret files, and temporary files. The quality validator checks for the required exclusion patterns and rejects sensitive files or binary assets that the current ignore rules select for inclusion. Binary files are outside the text bundle boundary even when they are useful in the GitHub checkout; this includes `assets/logo.png` and other binary brand assets.
 
 Those files remain part of the GitHub repository for brand presentation, examples, local demos, and generated artifact previews. They are not part of the ClawHub text bundle.
 

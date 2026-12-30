@@ -334,6 +334,9 @@ def validate_clawhub_bundle(root: Path = ROOT) -> None:
         if required_pattern not in patterns:
             raise RuntimeError(f".clawhubignore missing required pattern: {required_pattern}")
     for path in ignore_candidate_files(patterns, root):
+        if is_protected_sensitive_path(path):
+            rel = path.relative_to(root).as_posix()
+            raise RuntimeError(f"sensitive file would be included in ClawHub bundle: {rel}")
         if path.suffix.lower() in BINARY_SUFFIXES:
             rel = path.relative_to(root).as_posix()
             raise RuntimeError(f"binary file would be included in ClawHub bundle: {rel}")
