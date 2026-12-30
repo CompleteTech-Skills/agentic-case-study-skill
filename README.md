@@ -84,7 +84,7 @@ flowchart LR
 - `scripts/render_pdf.py` - renders Markdown to a branded PDF and can create an optional PNG preview.
 - `scripts/validate_package.py` and `tests/test_package_contract.py` - package validator and contract tests.
 - `scripts/validate_quality.py`, `QUALITY.md`, and `.github/workflows/quality.yml` - quality checks and their workflow.
-- `assets/examples/` - example Markdown, PDF, DOCX, and PNG artifacts.
+- `assets/examples/` - bundled example Markdown and committed PDF, DOCX, and PNG previews; these are reference files, not output destinations.
 - `assets/diagrams/workflow.mmd` - source for the workflow diagram above.
 - `assets/` and `docs/images/` - project logos, icon, social preview, banner, and card artwork.
 - `agents/openai.yaml` and `skill-package.json` - agent display metadata and package metadata.
@@ -126,15 +126,17 @@ The committed `example.{md,pdf,png}` use curated, realistic demonstration data f
 - Includes an approved customer quote and the safety controls behind the result.
 - Is written in custom numbered sections, not the catalog's public named-client template.
 
-Regenerate the PDF and PNG preview from the committed Markdown with:
+Render the bundled Markdown to fresh files under `output/` with:
 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 scripts/render_pdf.py --markdown assets/examples/example.md \
-  --out assets/examples/example.pdf --png assets/examples/example.png \
+  --out output/example-review.pdf --png output/example-review.png \
   --logo assets/logo.png --title "Customer Support Email Triage Agent" --doc-type "CLIENT CASE STUDY" \
   --subtitle "Northwind Trading Co. × CompleteTech LLC" --meta "CASE NO.=CASE-2026-007" --meta "DATE=2026-07-01"
 ```
+
+The logo is present in a full checkout. If it is unavailable, the PDF renderer uses a plain “CT” mark; do not fetch or create replacement branding. The optional PNG preview needs `pypdfium2` and `pillow`; PDF output does not.
 
 ## Inputs
 
@@ -142,7 +144,7 @@ Provide the proof type and the facts it needs: client approval status, workflow,
 
 ## Assets
 
-The `assets/examples/` directory holds the demonstration Markdown source and its rendered PDF, DOCX, and PNG preview. `scripts/render_proof.py` uses `assets/logo.png` unless `--logo` is given; `scripts/render_pdf.py` draws a plain "CT" mark unless `--logo` is given. PNG preview generation needs `pypdfium2` and `pillow`.
+The bundled text includes templates, references, scripts, and the example Markdown input. A full checkout also contains the logo and committed previews in `assets/examples/`; text-only packages may omit binary logo and preview files. User-provided Markdown or template variables are inputs. Rendered PDFs, optional PNG previews, and Markdown outputs are generated files and should go to fresh paths such as `output/`. `scripts/render_proof.py` uses `assets/logo.png` unless `--logo` is given; when the logo is missing or invalid, the PDF renderer falls back to a plain “CT” mark. PNG preview generation needs `pypdfium2` and `pillow`.
 
 ## Brand Notes
 
