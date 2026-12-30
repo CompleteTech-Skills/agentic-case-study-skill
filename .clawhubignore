@@ -1,4 +1,5 @@
-# ClawHub accepts text-based skill bundles. Keep generated/binary assets in GitHub only.
+# ClawHub accepts text-based skill bundles. Keep generated and binary assets in GitHub only.
+# These suffix rules include assets/logo.png and other opaque artwork, previews, and fonts.
 *.png
 *.jpg
 *.jpeg
@@ -27,6 +28,8 @@ venv/
 env/
 ENV/
 
+# Keep developer environment and credential-bearing local configuration out of bundles.
+# The validator also applies these protections before reading structured files.
 .env
 .env.*
 secrets.json
