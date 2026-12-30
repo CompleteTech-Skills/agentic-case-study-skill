@@ -435,7 +435,11 @@ Anonymization notes:
 Artifact Type: Micro-Proof Snippet
 
 Approved snippet:
-CompleteTech LLC helped {client_description} turn {workflow} into a bounded agentic workflow with human approval gates, evaluation examples, logs, documentation, and handoff. {measured_outcomes}{qualitative_observations}
+CompleteTech LLC helped {client_description} turn {workflow} into a bounded agentic workflow with human approval gates, evaluation examples, logs, documentation, and handoff.
+
+Measured outcomes: {measured_outcomes}
+
+Qualitative observations: {qualitative_observations}
 
 Allowed channels:
 {approved_channels}
