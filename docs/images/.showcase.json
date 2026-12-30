@@ -1,5 +1,5 @@
 {
- "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
  "evidence": {
   "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
   "inputs": {
@@ -44,13 +44,13 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "0504d4a179cf5a5fd578bf2e2fb5a8eb5634e0db948dc103649d44de41964c81",
+ "fingerprint": "19b6da5aedd25b2178c63851d773e0ec3dd9a9fe7c33c0b62f0d682c3852d32e",
  "inputs": {
   "description": "Create branded CompleteTech LLC case studies, testimonials, and proof assets from client-approved outcomes.",
   "icon_sha256": "4e616971add07ba5de14dc5ee08901f1a9ab0b6ed1655c410c25ced824d19d5b",
   "language": "Python",
   "license": "MIT",
-  "override_sha256": "5683f25a23ee9a2e8568aee73add43062e0f856b6f3a7a50feeaf1af7701f6d4",
+  "override_sha256": "4dd7ffd45ce0c2af24ff4f958e9a195430ce83352cf83c39163ab651f6e34ea3",
   "owner": "CompleteTech-Skills",
   "repo": "agentic-case-study-skill",
   "topics": [
@@ -70,43 +70,54 @@
  },
  "outputs": {
   "banner.png": {
-   "bytes": 188406,
+   "bytes": 194050,
    "chips": [
     {
      "box": [
       520,
       239.4,
-      170.0,
+      143.4,
       38
      ],
-     "kind": "attr",
-     "source": "topics",
-     "text": "Claude · Codex"
+     "kind": "key",
+     "source": "override",
+     "text": "Proof assets"
     },
     {
      "box": [
-      702.0,
+      675.4,
       239.4,
-      96.1,
+      111.2,
       38
      ],
      "kind": "attr",
-     "source": "meta",
-     "text": "Python"
+     "source": "override",
+     "text": "Python 3"
     },
     {
      "box": [
-      810.1,
+      798.6,
       239.4,
-      63.6,
+      129.6,
       38
      ],
      "kind": "attr",
-     "source": "license",
-     "text": "MIT"
+     "source": "override",
+     "text": "Local-only"
+    },
+    {
+     "box": [
+      940.1,
+      239.4,
+      131.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "PDF output"
     }
    ],
-   "fingerprint": "0504d4a179cf5a5fd578bf2e2fb5a8eb5634e0db948dc103649d44de41964c81",
+   "fingerprint": "19b6da5aedd25b2178c63851d773e0ec3dd9a9fe7c33c0b62f0d682c3852d32e",
    "icon_source": "repo",
    "px": [
     2560,
@@ -114,7 +125,7 @@
    ],
    "repository_id": 1248476214,
    "scale": 2,
-   "sha256": "f3bd051b6a62d67bbb986d266b58d0a85f3740425d2dce5c25256be28bb95cd3"
+   "sha256": "3be98f913cc47d086072379046b87dd1c87ea033f30048738ebbf17a82e9564e"
   },
   "card.svg": {
    "bytes": 26162,

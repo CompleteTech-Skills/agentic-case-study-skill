@@ -27,28 +27,27 @@
 
 ---
 
-A CompleteTech LLC Codex skill for creating case studies, testimonials, and proof assets after agentic development delivery.
+A CompleteTech LLC Codex skill for creating case studies, testimonials, and proof assets after agentic development delivery. It guides approval and anonymization checks and can render drafts as branded PDFs.
 
 ## About
 
-Part of the CompleteTech LLC agentic services skill library. This skill packages verified delivery outcomes into approved proof assets while preserving confidentiality, attribution boundaries, and brand consistency.
+Part of the CompleteTech LLC agentic services skill library. This skill packages verified delivery outcomes into approved proof assets while preserving confidentiality, attribution boundaries, and brand consistency. Confirm approval status before publishing or sending an artifact externally.
 
 ## OpenClaw / ClawHub Metadata
 
 - Skill key: `agentic-case-study-skill`
-- Version-ready metadata: `1.0.3`
+- Version: `1.0.3` ([SKILL.md](SKILL.md))
 - Homepage: https://github.com/CompleteTech-Skills/agentic-case-study-skill
 - README: https://github.com/CompleteTech-Skills/agentic-case-study-skill#readme
-- Runtime binaries: `python3`
-- Python packages: `reportlab==4.5.1`, `pyyaml==6.0.3` (optional PNG preview: `pypdfium2==5.8.0`, `pillow==13.0.0`)
-- Intended registry/discovery tags: `latest`, `completetech`, `codex-skill`, `agentic-development`, `agentic-workflows`, `case-study`, `testimonials`, `proof-assets`, `pdf`, `pdf-generator`
-- License: repository code, templates, and documentation use MIT. The repository is prepared for ClawHub publishing as a text bundle; see `CLAW_HUB_PUBLISHING.md`.
-- Brand assets: CompleteTech LLC names, logos, seals, and brand assets are reserved; see `BRAND_ASSETS.md`.
+- Runtime binary: `python3`
+- Python packages: `reportlab==4.5.1`, `pyyaml==6.0.3`, `pypdfium2==5.8.0`, `pillow==13.0.0`; `pypdfium2` and `pillow` are only needed for PNG previews.
+- Discovery tags: `latest`, `completetech`, `codex-skill`, `agentic-development`, `agentic-workflows`, `case-study`, `testimonials`, `proof-assets`, `pdf`, `pdf-generator`
+- License: MIT. The repository is prepared for ClawHub publishing as a text bundle; publishing needs explicit approval (see [CLAW_HUB_PUBLISHING.md](CLAW_HUB_PUBLISHING.md)).
+- Brand names, logos, seals, and other brand assets are reserved; see [BRAND_ASSETS.md](BRAND_ASSETS.md).
 
 ## Workflow Diagram
 
 Source: [assets/diagrams/workflow.mmd](assets/diagrams/workflow.mmd).
-
 
 ```mermaid
 flowchart LR
@@ -80,52 +79,74 @@ flowchart LR
 - `references/use-case-decision-table.md` - quick guide for choosing the right artifact.
 - `references/proof-lifecycle.md` - flow from proof intake through approval and reuse.
 - `references/proof-positioning.md` - CompleteTech LLC evidence and anonymization guardrails.
-- `scripts/render_proof.py` - deterministic template listing and rendering helper.
-- `scripts/render_pdf.py` - branded CompleteTech PDF generator (Markdown -> PDF + optional PNG preview).
-- `requirements.txt` - Python dependencies for branded PDF rendering.
+- `references/template-index.json` - machine-readable template metadata used by the renderer.
+- `scripts/render_proof.py` - deterministic template listing and rendering helper; can also call the PDF renderer.
+- `scripts/render_pdf.py` - renders Markdown to a branded PDF and can create an optional PNG preview.
+- `scripts/validate_package.py` and `tests/test_package_contract.py` - package validator and contract tests.
+- `scripts/validate_quality.py`, `QUALITY.md`, and `.github/workflows/quality.yml` - quality checks and their workflow.
+- `assets/examples/` - example Markdown, PDF, DOCX, and PNG artifacts.
+- `assets/diagrams/workflow.mmd` - source for the workflow diagram above.
+- `assets/` and `docs/images/` - project logos, icon, social preview, banner, and card artwork.
+- `agents/openai.yaml` and `skill-package.json` - agent display metadata and package metadata.
+- `requirements.txt` - pinned Python packages for PDF rendering and optional PNG preview generation.
+- `ONBOARDING.md`, `BRANDING.md`, `BRAND_ASSETS.md`, `CONTRIBUTING.md`, `AGENTS.md`, and `CLAW_HUB_PUBLISHING.md` - setup, brand, contribution, maintainer, and publishing guidance.
 
 ## Quick Start
 
+Install dependencies in the checkout's Python environment, then list the available templates:
+
 ```bash
+python3 -m pip install -r requirements.txt
 python3 scripts/render_proof.py --list
+```
+
+Render an anonymized case study draft with variables:
+
+```bash
 python3 scripts/render_proof.py \
   --template anonymized-case-study \
   --var workflow="support triage" \
-  --var before_state="manual queue review" \
-  --var after_state="reviewed agent workflow with approval gates"
+  --var before_state="manual queue review"
 ```
 
-Rendered assets are drafts. Replace placeholders with verified, client-approved facts before public or external use.
+Variables you leave out stay in the output as `{name}` placeholders, such as `{industry}`. Rendered assets are drafts: replace placeholders with verified facts and confirm approval and attribution before external use.
+
+If the PDF packages are installed, the PDF goes to `output/` by default. Use `--out` to choose another path, `--no-pdf` to print only the Markdown, and `--watermark ""` to remove the default `DEMO DRAFT` watermark.
 
 ## Example
 
-![Customer Support Email Triage Agent preview](assets/examples/example.png)
-
-Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx).
+Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx) · [PNG preview](assets/examples/example.png).
 
 **Client case study: Northwind Trading Co. — Customer Support Email Triage Agent**
 
-- Named, client-approved proof with measured outcomes from the pilot evaluation set.
+The committed `example.{md,pdf,png}` use curated, realistic demonstration data for the Northwind Trading Co. support-triage pilot.
+
+- Named-client case study with measured outcomes from the pilot evaluation set.
 - Separates measured outcomes (93.4% routing accuracy) from qualitative observations.
 - Includes an approved customer quote and the safety controls behind the result.
-- Uses only verified, approved facts — no invented ROI or permissions.
+- Is written in custom numbered sections, not the catalog's public named-client template.
 
-Generate it in one command (branded PDF + Markdown, like the contract skill):
+Regenerate the PDF and PNG preview from the committed Markdown with:
 
 ```bash
-pip install -r requirements.txt
-python3 scripts/render_proof.py --template public-named-client-case-study \
+python3 -m pip install -r requirements.txt
+python3 scripts/render_pdf.py --markdown assets/examples/example.md \
   --out assets/examples/example.pdf --png assets/examples/example.png \
-  --markdown-out assets/examples/example.md \
   --logo assets/logo.png --title "Customer Support Email Triage Agent" --doc-type "CLIENT CASE STUDY" \
   --subtitle "Northwind Trading Co. × CompleteTech LLC" --meta "CASE NO.=CASE-2026-007" --meta "DATE=2026-07-01"
 ```
 
-The committed `example.{md,pdf,png}` use curated, realistic demonstration data for the Northwind Trading Co. support-triage pilot; pass `--var key=value` to fill template placeholders with your own facts.
+## Inputs
+
+Provide the proof type and the facts it needs: client approval status, workflow, before state, implementation, controls, evaluation evidence, qualitative observations, measured outcomes, quotes, confidentiality constraints, and allowed attribution. When approval is unknown, use internal or anonymized material and complete the approval and anonymization checks before public use. The renderer takes template variables with `--var key=value` or Markdown input with `scripts/render_pdf.py --markdown`.
+
+## Assets
+
+The `assets/examples/` directory holds the demonstration Markdown source and its rendered PDF, DOCX, and PNG preview. `scripts/render_proof.py` uses `assets/logo.png` unless `--logo` is given; `scripts/render_pdf.py` draws a plain "CT" mark unless `--logo` is given. PNG preview generation needs `pypdfium2` and `pillow`.
 
 ## Brand Notes
 
-Use careful evidence packaging. Distinguish measured outcomes from qualitative observations, protect confidential details, anonymize when needed, avoid regulated-use assurances, avoid legal claims, avoid fabricated ROI/savings metrics, and preserve the CompleteTech LLC emphasis on bounded implementation, human approval gates, evaluation, monitoring, documentation, support, and handoff.
+Use an evidence-led, careful tone. Keep measured results distinct from qualitative observations; anonymize confidential information when needed; and do not make legal claims, regulated-use assurances, or unsupported claims about ROI, savings, approval, or outcomes. Preserve the CompleteTech LLC emphasis on bounded implementation, human approval gates, evaluation, monitoring, documentation, support, and handoff. CompleteTech LLC names, logos, seals, and other brand assets are reserved under [BRAND_ASSETS.md](BRAND_ASSETS.md); the MIT license does not grant reuse rights for them.
 
 ## Runtime Permissions
 
@@ -133,11 +154,11 @@ This skill needs local filesystem access only for the documented renderer workfl
 
 ## Network Boundary
 
-This skill is local-only. It does not include outbound network helpers, callbacks, or any helper that posts case-study run metadata to an external service.
+This skill is local-only. It does not include outbound network helpers, callbacks, or any helper that posts case-study run metadata to an external service. Installing the requirements may use a package index.
 
 ## License
 
-Code, templates, and documentation are licensed under the MIT License. CompleteTech LLC names, logos, seals, and brand assets are reserved and are not licensed for reuse except to identify this project. See `LICENSE` and `BRAND_ASSETS.md`.
+Code, templates, and documentation are licensed under the MIT License. CompleteTech LLC names, logos, seals, and brand assets are reserved and are not licensed for reuse except to identify this project. See [LICENSE](LICENSE) and [BRAND_ASSETS.md](BRAND_ASSETS.md).
 
 <!-- showcase:credit:start -->
 <!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->

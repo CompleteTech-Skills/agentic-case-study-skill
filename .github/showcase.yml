@@ -1,2 +1,5 @@
 for: CompleteTech-Skills/agentic-case-study-skill
 subtitle: Case studies and testimonials from approved outcomes
+chips:
+  key: ["Proof assets"]
+  attrs: ["Python 3", "Local-only", "PDF output"]
