@@ -31,6 +31,24 @@ class BundleQualityTests(unittest.TestCase):
     def patterns(self):
         return quality.ignore_patterns(self.root)
 
+    def make_valid_bundle(self, omit_pattern: str | None = None):
+        patterns = [
+            "*.png", "*.jpg", "*.jpeg", "*.gif", "*.ico", "*.pdf", "*.docx", "*.ttf", "*.otf", "*.woff",
+            "*.woff2", "preview/", "output/", ".env", ".env.*", "secrets.json", "*_secret.ini", "*_local.ini",
+            "*.tmp",
+        ]
+        if omit_pattern:
+            patterns.remove(omit_pattern)
+        self.write(".clawhubignore", "\n".join(patterns) + "\n")
+        self.write(
+            "SKILL.md",
+            "---\nname: sample-skill\ndescription: A synthetic skill\nversion: 1.0.0\n"
+            "metadata:\n  openclaw:\n    skillKey: sample-skill\n"
+            "    homepage: https://github.com/CompleteTech-Skills/agentic-case-study-skill\n"
+            "    requires:\n      bins: []\n---\nSynthetic bundle.\n",
+        )
+        self.write("CLAW_HUB_PUBLISHING.md", "Synthetic publishing notes.\n")
+
     def test_checked_in_patterns_filter_sensitive_and_binary_candidates(self):
         self.write(
             ".clawhubignore",
@@ -88,6 +106,24 @@ class BundleQualityTests(unittest.TestCase):
                 self.write("settings_local.ini", "local")
                 candidates = quality.publish_candidate_files(patterns, self.root)
                 self.assertFalse(any(quality.is_protected_path(path) for path in candidates))
+
+    def test_bundle_rejects_missing_sensitive_ignore_rule(self):
+        self.make_valid_bundle(".env")
+        with self.assertRaisesRegex(RuntimeError, r"missing required pattern: \.env$"):
+            quality.validate_clawhub_bundle(self.root)
+
+    def test_bundle_rejects_unignored_binary_file(self):
+        self.make_valid_bundle("*.jpg")
+        self.write("assets/photo.jpg", "synthetic binary placeholder")
+        with self.assertRaisesRegex(RuntimeError, r"missing required pattern: \*\.jpg$"):
+            quality.validate_clawhub_bundle(self.root)
+
+    def test_bundle_binary_scan_uses_ignore_file_candidates(self):
+        self.make_valid_bundle()
+        self.write(".clawhubignore", "!assets/photo.jpg\n" + (self.root / ".clawhubignore").read_text())
+        self.write("assets/photo.jpg", "synthetic binary placeholder")
+        with self.assertRaisesRegex(RuntimeError, "binary file would be included in ClawHub bundle: assets/photo.jpg"):
+            quality.validate_clawhub_bundle(self.root)
 
     def test_homepage_accepts_current_and_legacy_repo_urls_only(self):
         for homepage in (

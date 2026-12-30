@@ -246,6 +246,20 @@ def validate_protected_exclusions(root: Path, patterns: list[str]) -> None:
             raise RuntimeError(f"protected file would be included in ClawHub bundle: {rel}")
 
 
+def ignore_candidate_files(patterns: list[str], root: Path = ROOT) -> list[Path]:
+    """Return files selected by .clawhubignore before validator protections apply."""
+    files = []
+    for path in root.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root).as_posix()
+        if any(part in SKIP_DIRS for part in Path(rel).parts):
+            continue
+        if not ignored(rel, patterns):
+            files.append(path)
+    return sorted(files)
+
+
 def effectively_excluded(rel: str, patterns: list[str]) -> bool:
     return is_protected_path(Path(rel)) or ignored(rel, patterns)
 
@@ -311,9 +325,18 @@ def validate_clawhub_bundle(root: Path = ROOT) -> None:
         assert_dependency(openclaw, "pyyaml")
 
     patterns = ignore_patterns(root)
-    for required_pattern in ["*.png", "*.pdf", "*.docx", "*.ttf", "preview/", "output/", "*.tmp"]:
+    required_patterns = [
+        "*.png", "*.jpg", "*.jpeg", "*.gif", "*.ico", "*.pdf", "*.docx", "*.ttf", "*.otf", "*.woff",
+        "*.woff2", "preview/", "output/", ".env", ".env.*", "secrets.json", "*_secret.ini", "*_local.ini",
+        "*.tmp",
+    ]
+    for required_pattern in required_patterns:
         if required_pattern not in patterns:
             raise RuntimeError(f".clawhubignore missing required pattern: {required_pattern}")
+    for path in ignore_candidate_files(patterns, root):
+        if path.suffix.lower() in BINARY_SUFFIXES:
+            rel = path.relative_to(root).as_posix()
+            raise RuntimeError(f"binary file would be included in ClawHub bundle: {rel}")
     validate_protected_exclusions(root, patterns)
     candidate_files = publish_candidate_files(patterns, root)
     for path in candidate_files:
