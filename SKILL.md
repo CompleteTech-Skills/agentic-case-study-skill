@@ -16,7 +16,7 @@ metadata:
       - kind: uv
         package: pypdfium2==5.8.0
       - kind: uv
-        package: pillow==12.2.0
+        package: pillow==13.0.0
       - kind: uv
         package: pyyaml==6.0.3
 ---
