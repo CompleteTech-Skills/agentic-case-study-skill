@@ -40,7 +40,7 @@ Part of the CompleteTech LLC agentic services skill library. This skill packages
 - Homepage: https://github.com/CompleteTech-Skills/agentic-case-study-skill
 - README: https://github.com/CompleteTech-Skills/agentic-case-study-skill#readme
 - Runtime binaries: `python3`
-- Python packages: `reportlab==4.5.1`, `pyyaml==6.0.3` (optional PNG preview: `pypdfium2==5.8.0`, `pillow==12.2.0`)
+- Python packages: `reportlab==4.5.1`, `pyyaml==6.0.3` (optional PNG preview: `pypdfium2==5.8.0`, `pillow==13.0.0`)
 - Intended registry/discovery tags: `latest`, `completetech`, `codex-skill`, `agentic-development`, `agentic-workflows`, `case-study`, `testimonials`, `proof-assets`, `pdf`, `pdf-generator`
 - License: repository code, templates, and documentation use MIT. The repository is prepared for ClawHub publishing as a text bundle; see `CLAW_HUB_PUBLISHING.md`.
 - Brand assets: CompleteTech LLC names, logos, seals, and brand assets are reserved; see `BRAND_ASSETS.md`.
