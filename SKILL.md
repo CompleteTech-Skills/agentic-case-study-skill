@@ -1,12 +1,12 @@
 ---
 name: agentic-case-study-skill
 description: >-
-  Create CompleteTech LLC case studies, testimonials, and proof assets for completed agentic development engagements, including intake questionnaires, outcome interview guides, anonymized and named-client case studies, before/after workflow summaries, implementation stories, technical notes, risk/control summaries, approval-gate summaries, evaluation results, testimonial requests/drafts, proof libraries, sales one-pagers, website stories, LinkedIn posts, nurture emails, referral blurbs, portfolio entries, pitches, award submissions, press releases, quote approvals, and anonymization checks. Use after delivery when Codex needs to package verified client-approved outcomes without exposing confidential details or inventing proof.
+  Turn verified outcomes from completed agentic development engagements into case studies, testimonials, and other proof assets. Use for intake, interviews, internal or public proof, sales and marketing drafts, quote approval, and anonymization. Keep facts, attribution, quotes, and client approval within their evidence and permission boundaries; do not invent proof or expose confidential details.
 version: 1.0.3
 metadata:
   openclaw:
     skillKey: agentic-case-study-skill
-    homepage: https://github.com/CompleteTech-LLC/agentic-case-study-skill
+    homepage: https://github.com/CompleteTech-Skills/agentic-case-study-skill
     requires:
       bins:
         - python3
@@ -33,12 +33,11 @@ This skill owns approved outcome packaging and reusable proof after delivery. Us
 
 ## Core Workflow
 
-1. Identify the proof need: intake, interview, internal brief, anonymized/public case study, sales asset, social post, quote, referral, award, press, or approval checklist.
-2. Gather verified facts: client approval status, workflow, before state, implementation, controls, evaluation evidence, qualitative observations, measured outcomes, quotes, confidentiality constraints, and allowed attribution.
-3. Use `references/use-case-decision-table.md` to choose the right proof artifact.
-4. Use `references/proof-positioning.md` for CompleteTech LLC proof language, evidence rules, and anonymization guardrails.
-5. Use `references/proof-catalog.md` for the near-exhaustive proof asset library.
-6. Distinguish measured outcomes from qualitative observations. Do not fabricate ROI, savings, approvals, quotes, metrics, regulated-use assurances, legal claims, or client facts.
+Identify the requested proof and audience, collect verified source facts and permissions, then use `references/use-case-decision-table.md` to choose a matching artifact. Consult `references/proof-positioning.md` for evidence and anonymization rules and `references/proof-catalog.md` for the full set of templates. Keep measured results separate from qualitative observations. Never invent facts, metrics, ROI, savings, approvals, quotes, legal conclusions, or regulated-use assurances.
+
+### Short example
+
+Suppose verified synthetic inputs say an anonymized retail team manually sorted support requests, tested a bounded triage workflow on a documented evaluation set, and observed fewer handoffs without a measured percentage. Select `anonymized-case-study` because client naming approval is absent; retain the qualitative observation and leave measured results unclaimed. Render a draft, inspect its claims and placeholders, then hand off the artifact path, evidence source, anonymization status, approval owner/status, and unresolved blockers. Stop and ask the responsible owner when outcome evidence is missing, attribution is unapproved, or a quote lacks explicit approval. A rendered file or anonymization does not grant permission to publish or send it.
 
 ## Proof Asset Selection Guide
 
@@ -92,7 +91,9 @@ When several artifacts fit, choose the safest asset that matches approval status
 
 ## Runtime Permissions
 
-This skill needs local filesystem access only for its documented renderer workflow:
+Bundled text resources are the templates, references, examples, and renderer scripts. In a full checkout, `assets/logo.png` and the committed example previews are available; text-only packages may omit these binary assets. User-provided Markdown or variable values are inputs. Generated Markdown, PDFs, and optional PNG previews are output artifacts, written only to the user-selected `--out`, `--png`, `--markdown-out`, or default `output/` paths. Choose fresh output paths to preserve committed examples.
+
+The skill needs local filesystem access only for its documented renderer workflow:
 
 - Reads bundled templates, references, examples, `assets/logo.png`, and user-provided Markdown or variable inputs.
 - Writes only to the user-selected `--out`, `--png`, `--markdown-out`, or default `output/` artifact paths.
@@ -115,16 +116,19 @@ Artifacts from this skill are delivered as branded CompleteTech LLC **PDF** docu
 
 ```bash
 pip install -r requirements.txt
-python3 scripts/render_proof.py --template public-named-client-case-study \
-  --out artifact.pdf --png artifact.png \
+python3 scripts/render_proof.py --template anonymized-case-study \
+  --out output/synthetic-case-study.pdf \
   --title "Customer Support Email Triage Agent" --doc-type "CLIENT CASE STUDY" \
-  --subtitle "Northwind Trading Co. × CompleteTech LLC" --meta "CASE NO.=CASE-2026-007" --meta "DATE=2026-07-01" \
-  --var client_name="Client Name" --var workflow="support triage"
+  --subtitle "Synthetic demonstration" --meta "REFERENCE=SYNTHETIC-01" \
+  --var industry="retail" --var workflow="support request triage" \
+  --var before_state="staff manually sorted incoming support requests" \
+  --var measured_outcomes="No measured outcome supplied." \
+  --var qualitative_observations="The evaluation notes fewer handoffs in the synthetic example."
 ```
 
-- `--no-pdf` emits Markdown only (the original behavior); `--no-cover` drops the cover page.
-- Already drafted the Markdown yourself? Render it directly: `python3 scripts/render_pdf.py --markdown artifact.md --out artifact.pdf --logo assets/logo.png --title "..."`.
-- The PDF supports a Markdown subset: `#`/`##`/`###` headings, paragraphs, `-` bullets, tables, `>` callouts, `**bold**`, and `[PAGE_BREAK]`. PDF requires `reportlab`; the optional `--png` preview requires `pypdfium2` and `pillow`. See `assets/examples/` for a rendered example.
+- `--no-pdf` emits Markdown only; `--no-cover` drops the cover page. If the checkout logo is missing or unreadable, the PDF renderer uses a plain `CT` mark. PNG previews are optional and require `pypdfium2` and `pillow`; PDF output requires `reportlab`.
+- Already drafted the Markdown yourself? Render it directly to a new path: `python3 scripts/render_pdf.py --markdown input.md --out output/direct-draft.pdf --logo assets/logo.png --title "Synthetic demonstration"`. The direct renderer also falls back to a plain `CT` mark when no usable logo is provided.
+- The PDF supports a Markdown subset: `#`/`##`/`###` headings, paragraphs, `-` bullets, tables, `>` callouts, `**bold**`, and `[PAGE_BREAK]`. See `assets/examples/` for a rendered example.
 
 ## Network Boundary
 
